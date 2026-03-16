@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "WrapEmbed"
+version = "0.0.0"
+description = "Wrapper for Embedding methods"
+authors = [{ name = "Dave", email = "dave@chatrecall.com" }]
+requires-python = ">=3.13"
+dependencies = [
+    "chromadb>=1.5.0",
+    "requests>=2.32.0",
+    "tiktoken==0.12.0",
+    "tokenizers==0.22.2",
+    "wrapemit",
+
+]
+
+[tool.setuptools]
+packages = ["WrapEmbed"]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.uv.sources]
+wrapemit = { path = "../../WrapUtils/WrapEmit", editable = true }
